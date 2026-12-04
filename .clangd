@@ -1,6 +1,13 @@
 CompileFlags:
   CompilationDatabase: build
-  # 双保险：即使编译数据库里混进 GCC 模块扫描参数，也在这里剔掉
+
+  # clang 对 spdlog/fmt 的 consteval 格式化字符串检查会报 invalid_consteval_call，
+  # 但 GCC 编译完全正常（同一份代码 clang++ 也报，说明是编译器差异）。
+  # 这里只在编辑器侧关掉 consteval 检查，不影响真实构建。
+  Add:
+    - -DFMT_USE_CONSTEVAL=0
+
+  # CMake 4.x 给 GCC 塞的 C++20 模块参数，clang 不认
   Remove:
     - -fmodules-ts
     - -fmodule-mapper=*
