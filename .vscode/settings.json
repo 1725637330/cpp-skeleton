@@ -1,0 +1,9 @@
+{
+    // 关掉微软 C++ 插件的 IntelliSense，避免和 clangd 抢活干
+    "C_Cpp.intelliSenseEngine": "disabled",
+
+    // CMake Tools：用 Ninja，构建目录固定为 build/
+    "cmake.generator": "Ninja",
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "cmake.exportCompileCommandsFile": true
+}

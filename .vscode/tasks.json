@@ -1,0 +1,48 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "构建",
+            "type": "shell",
+            "command": "cmake --build build -j",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            // $gcc 这个 problemMatcher 会把 "文件:行:列: error: 信息" 解析出来，
+            // 显示在「问题」面板里，双击直接跳到出错行
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        },
+        {
+            "label": "配置 CMake",
+            "type": "shell",
+            "command": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "运行测试",
+            "type": "shell",
+            "command": "ctest --test-dir build --output-on-failure",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        }
+    ]
+}
