@@ -1,15 +1,17 @@
 CompileFlags:
   CompilationDatabase: build
 
-  # clang 对 spdlog/fmt 的 consteval 格式化字符串检查会报 invalid_consteval_call，
-  # 但 GCC 编译完全正常（同一份代码 clang++ 也报，说明是编译器差异）。
-  # 这里只在编辑器侧关掉 consteval 检查，不影响真实构建。
-  Add:
-    - -DFMT_USE_CONSTEVAL=0
-
   # CMake 4.x 给 GCC 塞的 C++20 模块参数，clang 不认
   Remove:
     - -fmodules-ts
     - -fmodule-mapper=*
     - -fdeps-format=*
     - -fmodule-output=*
+
+Diagnostics:
+  # 已知的 clang 21 × fmt 10.1 冲突：spdlog 的 SPDLOG_LOGGER_CATCH 宏里
+  # fmt::basic_format_string 的 consteval 构造函数，clang 判定为非常量表达式。
+  # 同一份代码 GCC 编译零警告，clang++ 报同样的错 —— 属于编译器差异，不是代码问题。
+  # 屏蔽它，避免编辑器里出现假的错误波浪线。
+  Suppress:
+    - invalid_consteval_call
