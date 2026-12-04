@@ -6,6 +6,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# 不用 C++20 模块。关掉模块扫描，否则 CMake 会给编译命令塞
+# -fmodules-ts / -fmodule-mapper 这类 GCC 专属参数，clangd 会报 Unknown argument
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+
 option(ENABLE_ASAN "Build with AddressSanitizer + UBSan" OFF)
 
 find_package(Threads REQUIRED)

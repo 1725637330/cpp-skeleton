@@ -1,2 +1,8 @@
 CompileFlags:
   CompilationDatabase: build
+  # 双保险：即使编译数据库里混进 GCC 模块扫描参数，也在这里剔掉
+  Remove:
+    - -fmodules-ts
+    - -fmodule-mapper=*
+    - -fdeps-format=*
+    - -fmodule-output=*
