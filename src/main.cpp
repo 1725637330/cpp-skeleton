@@ -4,6 +4,8 @@
 #include <exception>
 #include <string>
 
+#include "app/config.hpp"
+#include "app/db.hpp"
 #include "app/server.hpp"
 
 namespace {
@@ -23,11 +25,15 @@ int main() {
         spdlog::set_level(spdlog::level::from_str(level));
     }
 
-    spdlog::info("cpp_skeleton v0.1.0 starting");
+    spdlog::info("cpp_skeleton v0.2.0 starting");
     try {
-        app::run_server(port, host);
+        const auto cfg = app::DbConfig::from_env();
+        app::Database db(cfg);
+        db.ensure_schema();
+        spdlog::info("已连接 MySQL {}:{}/{}", cfg.host, cfg.port, cfg.database);
+        app::run_server(port, host, db);
     } catch (const std::exception& e) {
-        spdlog::error("fatal: {}", e.what());
+        spdlog::error("启动失败: {}", e.what());
         return 1;
     }
     return 0;
