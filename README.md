@@ -1,5 +1,7 @@
 # cpp_skeleton
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
 C++ 后端骨架：CMake + Ninja + cpp-httplib + nlohmann/json + spdlog + GoogleTest + MySQL。
 
 ## 依赖（Ubuntu）
@@ -115,3 +117,7 @@ cmake -S . -B build-asan -G Ninja -DENABLE_ASAN=ON
 cmake --build build-asan -j
 ./build-asan/cpp_skeleton
 ```
+
+## License
+
+本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）。
